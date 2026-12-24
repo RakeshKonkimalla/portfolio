@@ -24,6 +24,7 @@ function selectProject(index) {
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tab.id);
     panel.tabIndex = 0;
+    if (!selected) panel.querySelector('video')?.pause();
     panel.hidden = !selected;
     panel.classList.toggle('active', selected);
   });
@@ -59,3 +60,14 @@ document.addEventListener('visibilitychange', schedule);
 schedule();
 }
 initNetwork();
+
+const demo = document.getElementById('glimpse-demo');
+demo.addEventListener('toggle', () => { if (!demo.open) demo.querySelector('video').pause(); });
+function openLinkedDemo() {
+  if (location.hash !== '#glimpse-demo') return;
+  selectProject(0);
+  demo.open = true;
+  demo.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange', openLinkedDemo);
+openLinkedDemo();

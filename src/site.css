@@ -138,3 +138,5 @@ body{-webkit-font-smoothing:antialiased}
 
 /* Use the same glyph rasterization as the design inside the phone display. */
 .art svg{-webkit-font-smoothing:auto}
+
+.glimpse-demo{margin:1.15rem 0}.glimpse-demo summary{cursor:pointer;color:var(--accent);padding:.5rem 0;font-weight:600}.glimpse-demo summary:focus-visible{outline:2px solid var(--accent)}.glimpse-demo video{display:block;width:min(100%,19rem);height:auto;aspect-ratio:9/20;background:#101830;margin:.75rem 0;border-radius:.75rem}
