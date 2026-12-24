@@ -1,11 +1,13 @@
-# Rakesh Signal
+# Rakesh Konkimalla
 
-A personal portfolio based on the Signal design study. The published site lives in `docs/`. The original handoff is kept locally in `designs/` and is not published.
+[Visit the portfolio](https://rakeshkonkimalla.github.io/portfolio/)
 
-## Preview
+A software engineering portfolio featuring Glimpse, Grandmaster Lens, RAG Learning Assistant, and Agri Direct.
 
-From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory docs` and visit <http://127.0.0.1:8000/>.
+## Development
 
-## Publish
+Use Node.js 22, run `npm ci` and `npm run build`, then open `docs/index.html`. Edit the React components in `src/Portfolio.jsx` and styles in `src/site.css`. Projects use native disclosures, so visitors can explore the work without JavaScript.
 
-GitHub Pages serves the `docs/` directory on `main`. Push site changes there to update the deployment. There is no package installation or build step.
+## Deployment
+
+GitHub Pages serves `docs/` on `main`. Rebuild and commit `docs/index.html` with source changes.
