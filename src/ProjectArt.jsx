@@ -25,13 +25,57 @@ function GlimpseScene() {
   </svg>;
 }
 
-// Draw each project in the browser; no screenshot or handoff illustration is shipped.
+function RetrievalScene() {
+  const stages = [['DOCUMENT','▤','#e8e1fb'], ['FAISS','⊞','#f7e5a5'], ['ANSWER','✳','#e7f8d3']];
+  return <svg viewBox="0 0 560 330" focusable="false" fontFamily="monospace" fontSize="12">
+    <rect width="560" height="330" fill="#b9b2e8"/>
+    <g fill="none" stroke="#6c619d" opacity=".5">{[38,78,118,158,198].map(r=><circle key={r} cx="280" cy="165" r={r}/>)}</g>
+    <path className="dash" d="M130 165H430" stroke="#453a75" strokeWidth="2" strokeDasharray="5 7"/>
+    {stages.map(([name, icon, fill], i) => <g key={name} transform={`translate(${38 + 182*i} 0)`}>
+      <g className="float" style={{'--delay':`${.4*i}s`}} fill="#30234e" textAnchor="middle">
+        <rect y="112" width="120" height="105" rx="12" fill={fill} stroke="#403567" strokeWidth="1.5"/>
+        <text x="60" y="151" fontSize="27">{icon}</text><text x="60" y="186">{name}</text>
+      </g>
+    </g>)}
+    <text x="24" y="304" fill="#403567">02 / RETRIEVAL AUGMENTED GENERATION</text>
+  </svg>;
+}
+
+function ChessScene() {
+  const pieces = [[15,26,'♜'], [139,26,'♚'], [232,26,'♜'], [108,181,'♘'], [139,243,'♔','#fff'], [77,243,'♗','#fff']];
+  return <svg viewBox="0 0 560 330" focusable="false" fontFamily="monospace" fontSize="12">
+    <rect width="560" height="330" fill="#213d37"/>
+    <g transform="translate(65 30)">
+      {Array.from({length:64},(_,i)=>{const col=i%8,row=Math.floor(i/8);return <rect key={i} x={31*col} y={31*row} width="31" height="31" fill={(row+col)%2?'#72917c':'#d4dcb7'}/>})}
+      <g fontSize="30" fontFamily="DejaVu Sans, sans-serif" textAnchor="middle">{pieces.map(([x,y,piece,color])=><text key={`${x}-${y}`} x={x} y={y} fill={color||'#1c3029'}>{piece}</text>)}</g>
+      <path className="move" d="M108 171L170 109m-17 3 17-3-3 17" fill="none" stroke="#f9db6e" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
+    </g>
+    <g fill="#e4efd7"><text x="343" y="98">LOCAL ENGINE</text><text x="343" y="133" fontSize="28" fontWeight="bold">WASM</text><text x="343" y="163">STOCKFISH 18</text>
+      <rect x="343" y="182" width="135" height="6" rx="3" fill="#547866"/><rect className="barfill" x="343" y="182" width="102" height="6" rx="3" fill="#f9db6e"/>
+      <text x="343" y="218">32/32 CHECKS</text><text x="24" y="304">03 / PERMITTED CHESS ANALYSIS</text>
+    </g>
+  </svg>;
+}
+
+function MarketScene() {
+  const produce=[['RICE','#e8dfb0','#aa913c'],['TOMATO','#f4c8ac','#c75f45'],['MAIZE','#f3dfaa','#d7a53d']];
+  return <svg viewBox="0 0 560 330" focusable="false" fontFamily="monospace" fontSize="12">
+    <rect width="560" height="330" fill="#e8a96a"/>
+    <g opacity=".25" fill="none" stroke="#a15635">{Array.from({length:15},(_,i)=><path key={i} d={`M0 ${i*30}Q280 ${i*30-90} 560 ${i*30}`}/>)}</g>
+    <g className="float"><rect x="77" y="39" width="406" height="245" rx="13" fill="#fff5df" stroke="#9d6037" strokeWidth="2"/>
+      <rect x="77" y="39" width="406" height="37" rx="13" fill="#375b3b"/><text x="94" y="63" fontSize="14" fill="#fff">AGRI DIRECT / MARKET</text>
+      <text x="96" y="104" fontSize="18" fontFamily="sans-serif" fontWeight="bold" fill="#28482e">Fresh from the source.</text>
+      {produce.map(([name,back,ink],i)=><g key={name} transform={`translate(${96+123*i} 0)`}>
+        <rect y="120" width="110" height="126" rx="8" fill="#fff"/><rect x="7" y="127" width="96" height="72" rx="6" fill={back}/>
+        {[30,54,78].map((x,j)=><ellipse key={x} cx={x} cy="162" rx="12" ry="20" fill={ink} transform={`rotate(${15*(j-1)} ${x} 162)`}/>)}
+        <text x="9" y="219" fill="#28482e">{name}</text><rect x="9" y="230" width="69" height="4" rx="2" fill="#b8cda6"/>
+      </g>)}
+    </g><text x="24" y="309" fill="#67391f">04 / FARMER TO BUYER</text>
+  </svg>;
+}
+
+const scenes = [GlimpseScene, RetrievalScene, ChessScene, MarketScene];
 export default function ProjectArt({index}) {
-  if (index === 0) return <div className="art" aria-hidden="true"><GlimpseScene/></div>;
-  return <div className="art" aria-hidden="true"><div className={'drawing scene'+index}>
-    {index===1 && <div className="pipeline">{['Document','Index','Answer'].map(s=><b key={s}>{s}</b>)}</div>}
-    {index===2 && <div className="board">♞</div>}
-    {index===3 && <div className="market"><b>Agri Direct</b><p>Fresh from the source.</p><div>Rice　 ·　 Tomato　 ·　 Maize</div></div>}
-    <small>{['01 / CONTEXTUAL ASSISTANT','02 / DOCUMENT RETRIEVAL','03 / LOCAL CHESS ENGINE','04 / FARMER TO BUYER'][index]}</small>
-  </div></div>;
+  const Scene = scenes[index];
+  return <div className="art" aria-hidden="true"><Scene/></div>;
 }
